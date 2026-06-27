@@ -22,22 +22,25 @@ def load_model_artifacts():
 
 @st.cache_data
 def load_feature_importance():
-    artifacts = load_model_artifacts()
-    model = artifacts["model"]
-    if hasattr(model, "feature_importances_"):
-        importances = model.feature_importances_
-        title = "Feature Importance (Random Forest / XGBoost)"
-    elif hasattr(model, "coef_"):
-        importances = np.abs(model.coef_)
-        title = "Feature Importance (Linear Regression)"
-    else:
+    try:
+        artifacts = load_model_artifacts()
+        model = artifacts["model"]
+        if hasattr(model, "feature_importances_"):
+            importances = model.feature_importances_
+            title = "Feature Importance (Random Forest)"
+        elif hasattr(model, "coef_"):
+            importances = np.abs(model.coef_)
+            title = "Feature Importance (Linear Regression)"
+        else:
+            return None, None
+        feature_names = artifacts.get("feature_names")
+        if feature_names is None:
+            feature_names = [f"Feature_{i}" for i in range(len(importances))]
+        imp_df = pd.DataFrame({"Feature": feature_names, "Importance": importances})
+        imp_df = imp_df.sort_values("Importance", ascending=True).tail(10)
+        return imp_df, title
+    except Exception:
         return None, None
-    feature_names = artifacts.get("feature_names")
-    if feature_names is None:
-        feature_names = [f"Feature_{i}" for i in range(len(importances))]
-    imp_df = pd.DataFrame({"Feature": feature_names, "Importance": importances})
-    imp_df = imp_df.sort_values("Importance", ascending=True).tail(10)
-    return imp_df, title
 
 
 # Sidebar
