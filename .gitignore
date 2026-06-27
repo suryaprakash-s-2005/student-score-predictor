@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project data & models
+data/raw/
+data/student_scores.csv
+models/*.pkl
+outputs/plots/*
+outputs/reports/*
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Kaggle API credentials (keep safe)
+kaggle.json
+~/.kaggle/
+
+# Build/generation scripts (not part of the project)
+scripts/
+logs/
