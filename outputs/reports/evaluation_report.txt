@@ -1,0 +1,32 @@
+==================================================
+Model Evaluation Report
+==================================================
+Model: Linear Regression
+Date: 2026-06-27 23:23:55
+--------------------------------------------------
+Performance Metrics:
+  MAE  (Mean Absolute Error)      : 0.4774
+  MSE  (Mean Squared Error)       : 3.2849
+  RMSE (Root MSE)                 : 1.8124
+  R²   (R-squared)                : 0.7676
+  Explained Variance              : 0.7678
+  Max Error                       : 27.8690
+  MAPE (Mean Abs % Error)         : 0.67%
+--------------------------------------------------
+
+Model Comparison (Test R²):
+  Linear Regression                   R² = 0.7676
+  Random Forest (Tuned)               R² = 0.7062
+
+Model Comparison (CV R²):
+  Linear Regression                   CV R² = 0.7226
+  Random Forest (Tuned)               CV R² = 0.6497
+
+--------------------------------------------------
+Interpretation:
+  - MAE: On average, predictions are off by ±0.48 score points
+  - RMSE: Larger errors are penalized — RMSE = 1.81
+  - R²: The model explains 76.8% of variance in Exam Scores
+  - MAPE: Average percentage error is 0.67%
+  - EVS: Explained variance score = 0.7678
+==================================================

@@ -23,10 +23,10 @@ env/
 
 # Project data & models
 data/raw/
-data/student_scores.csv
-models/*.pkl
-outputs/plots/*
-outputs/reports/*
+# data/student_scores.csv
+# models/*.pkl
+# outputs/plots/*
+# outputs/reports/*
 
 # Jupyter
 .ipynb_checkpoints/
