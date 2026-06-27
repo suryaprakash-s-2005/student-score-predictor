@@ -14,7 +14,7 @@ An end-to-end Machine Learning system that predicts a student's exam score based
 Predicting student performance is a critical task in education. This project builds a regression model that accurately predicts exam scores using factors like study habits, attendance, previous scores, and more.
 
 **Dataset:** [Student Performance Factors](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors) (Kaggle)  
-**Records:** 6,607 students | **Features:** 20 (9 numerical, 11 categorical) + 7 engineered  
+**Records:** 6,607 students | **Features:** 20 (9 numerical, 11 categorical) + 12 engineered  
 **Target:** Exam Score (55–101)
 
 ---
@@ -22,7 +22,7 @@ Predicting student performance is a critical task in education. This project bui
 ## ✨ Features
 
 - ✅ Complete **end-to-end ML pipeline** (data → model → deployment)
-- ✅ **7 engineered features** for improved prediction accuracy
+- ✅ **12 engineered features** for improved prediction accuracy
 - ✅ **2 models** compared: Linear Regression, Random Forest
 - ✅ **Automatic model selection** based on R² score
 - ✅ **Interactive Streamlit web app** for real-time predictions
@@ -85,7 +85,7 @@ student-score-predictor/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/student-score-predictor.git
+git clone https://github.com/suryaprakash-s-2005/student-score-predictor.git
 cd student-score-predictor
 ```
 
@@ -119,7 +119,7 @@ python src/train_pipeline.py
 
 This will:
 1. Load and clean the dataset
-2. Engineer 7 new features
+2. Engineer 12 new features
 3. Train Linear Regression with optional Random Forest tuning
 4. Select the best model (based on R²)
 5. Generate evaluation plots and reports
@@ -167,7 +167,7 @@ streamlit run app.py
 
 ## 🔧 Feature Engineering
 
-Seven custom features were engineered to improve model performance:
+Twelve custom features were engineered to improve model performance:
 
 | Feature | Formula | Purpose |
 |---------|---------|---------|
@@ -178,6 +178,11 @@ Seven custom features were engineered to improve model performance:
 | Resource_Access | Access_to_Resources + Internet_Access | Material resource availability |
 | Engagement_Score | (Att/100)×(1+Tut/10) − PhysAct/10 | Engagement vs distraction |
 | Motivation_Involvement | Motivation × Parental_Involvement | Synergy effect |
+| Hours_Tutoring_Interaction | Hours_Studied × (Tutoring_Sessions + 1) | Combined study-tutoring effect |
+| Attendance_Score_Interaction | Attendance / 100 × Previous_Scores | How attendance amplifies prior scores |
+| Sleep_Deficit | max(0, 7 − Sleep_Hours) | Sleep deprivation measure |
+| Involvement_Resource_Interaction | Parental_Involvement × Access_to_Resources | Combined support-resource effect |
+| Study_Consistency | Attendance / (Hours_Studied + 1) | Regularity of study effort |
 
 ---
 
@@ -212,7 +217,6 @@ A **16-section beginner-friendly** walkthrough covering:
 
 ## 🌟 Future Improvements
 
-- [ ] XGBoost hyperparameter tuning (GridSearchCV)
 - [ ] Deep learning with TensorFlow/PyTorch
 - [ ] Cloud deployment (AWS/GCP/Azure)
 - [ ] CI/CD pipeline with GitHub Actions
@@ -231,7 +235,7 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 ## 🙏 Acknowledgements
 
 - Dataset by [Lai Nguyễn](https://www.kaggle.com/lainguyn123) on Kaggle
-- Built with [scikit-learn](https://scikit-learn.org/), [Streamlit](https://streamlit.io/), and [XGBoost](https://xgboost.readthedocs.io/)
+- Built with [scikit-learn](https://scikit-learn.org/) and [Streamlit](https://streamlit.io/)
 
 ---
 

@@ -72,7 +72,7 @@ with st.sidebar:
     **Source:** [Kaggle - Student Performance Factors](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors)
 
     **Records:** 6,607 students  
-    **Features:** 20 + 7 engineered  
+    **Features:** 20 + 12 engineered  
     **Target:** Exam Score (55–101)
     """
     )
