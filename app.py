@@ -2,10 +2,6 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.predict import predict_score
 from src.utils import get_model_path, get_plots_dir

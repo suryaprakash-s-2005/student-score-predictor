@@ -1,9 +1,9 @@
-import os
+from pathlib import Path
 import logging
 from datetime import datetime
 
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def setup_logging(name: str, log_file: str | None = None) -> logging.Logger:
@@ -23,9 +23,9 @@ def setup_logging(name: str, log_file: str | None = None) -> logging.Logger:
     logger.addHandler(ch)
 
     if log_file:
-        log_dir = os.path.join(PROJECT_ROOT, "logs")
-        os.makedirs(log_dir, exist_ok=True)
-        fh = logging.FileHandler(os.path.join(log_dir, log_file))
+        log_dir = PROJECT_ROOT / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        fh = logging.FileHandler(log_dir / log_file)
         fh.setFormatter(formatter)
         logger.addHandler(fh)
 
@@ -34,44 +34,44 @@ def setup_logging(name: str, log_file: str | None = None) -> logging.Logger:
 
 def ensure_dirs() -> None:
     dirs = [
-        os.path.join(PROJECT_ROOT, "data", "raw"),
-        os.path.join(PROJECT_ROOT, "data"),
-        os.path.join(PROJECT_ROOT, "models"),
-        os.path.join(PROJECT_ROOT, "outputs", "plots"),
-        os.path.join(PROJECT_ROOT, "outputs", "reports"),
-        os.path.join(PROJECT_ROOT, "logs"),
-        os.path.join(PROJECT_ROOT, "tests"),
+        PROJECT_ROOT / "data" / "raw",
+        PROJECT_ROOT / "data",
+        PROJECT_ROOT / "models",
+        PROJECT_ROOT / "outputs" / "plots",
+        PROJECT_ROOT / "outputs" / "reports",
+        PROJECT_ROOT / "logs",
+        PROJECT_ROOT / "tests",
     ]
     for d in dirs:
-        os.makedirs(d, exist_ok=True)
+        d.mkdir(parents=True, exist_ok=True)
 
 
 def get_data_path() -> str:
-    return os.path.join(PROJECT_ROOT, "data", "raw", "StudentPerformanceFactors.csv")
+    return str(PROJECT_ROOT / "data" / "raw" / "StudentPerformanceFactors.csv")
 
 
 def get_processed_path() -> str:
-    return os.path.join(PROJECT_ROOT, "data", "student_scores.csv")
+    return str(PROJECT_ROOT / "data" / "student_scores.csv")
 
 
 def get_model_path() -> str:
-    return os.path.join(PROJECT_ROOT, "models", "score_model.pkl")
+    return str(PROJECT_ROOT / "models" / "score_model.pkl")
 
 
 def get_encoder_path() -> str:
-    return os.path.join(PROJECT_ROOT, "models", "label_encoders.pkl")
+    return str(PROJECT_ROOT / "models" / "label_encoders.pkl")
 
 
 def get_scaler_path() -> str:
-    return os.path.join(PROJECT_ROOT, "models", "scaler.pkl")
+    return str(PROJECT_ROOT / "models" / "scaler.pkl")
 
 
 def get_plots_dir() -> str:
-    return os.path.join(PROJECT_ROOT, "outputs", "plots")
+    return str(PROJECT_ROOT / "outputs" / "plots")
 
 
 def get_reports_dir() -> str:
-    return os.path.join(PROJECT_ROOT, "outputs", "reports")
+    return str(PROJECT_ROOT / "outputs" / "reports")
 
 
 ORDINAL_CATEGORIES = {
