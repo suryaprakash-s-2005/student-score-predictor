@@ -5,7 +5,7 @@ import joblib
 import os
 
 from src.predict import predict_score
-from src.utils import get_model_path, get_plots_dir
+from src.utils import get_model_path, get_plots_dir, get_reports_dir
 
 st.set_page_config(
     page_title="Student Exam Score Predictor",
@@ -46,6 +46,15 @@ def load_feature_importance():
     imp_df = pd.DataFrame({"Feature": feature_names, "Importance": importances})
     imp_df = imp_df.sort_values("Importance", ascending=True).tail(10)
     return imp_df, title
+
+
+@st.cache_data(ttl=3600)
+def load_evaluation_report():
+    report_path = os.path.join(get_reports_dir(), "evaluation_report.txt")
+    if os.path.exists(report_path):
+        with open(report_path, "r") as f:
+            return f.read()
+    return None
 
 
 # Sidebar
@@ -351,24 +360,110 @@ if predict_button:
         st.error(f"Prediction failed: {str(e)}")
         st.info("Make sure you've run `python src/train_pipeline.py` to train the model first.")
 
-# Feature Importance Visualization
+# Evaluation Report
 st.markdown("---")
-st.subheader("🔍 Feature Importance")
+st.subheader("📊 Evaluation Report")
 
-imp_df, title = load_feature_importance()
-if imp_df is not None and not imp_df.empty:
-    import matplotlib.pyplot as plt
-
-    fig, ax = plt.subplots(figsize=(10, 6))
-    ax.barh(imp_df["Feature"], imp_df["Importance"], color="steelblue")
-    ax.set_xlabel("Importance")
-    ax.set_ylabel("Feature")
-    ax.set_title(title, fontweight="bold")
-    ax.grid(True, alpha=0.3, axis="x")
-    plt.tight_layout()
-    st.pyplot(fig)
+report_content = load_evaluation_report()
+if report_content:
+    with st.expander("View Model Evaluation Report", expanded=False):
+        st.code(report_content, language="text")
 else:
-    st.info("Feature importance visualization not available for this model.")
+    st.info(
+        "Evaluation report not found. Run `python src/train_pipeline.py` "
+        "to train the model and generate the report."
+    )
+
+# Visualizations
+st.markdown("---")
+st.subheader("📈 Visualizations")
+
+plots_dir = get_plots_dir()
+plots_exist = os.path.exists(plots_dir) and any(
+    f.endswith(".png") for f in os.listdir(plots_dir)
+)
+
+eda_plots = [
+    ("missing_values.png", "Missing Values Analysis",
+     "Visualization of missing data patterns in the dataset"),
+    ("correlation_heatmap.png", "Correlation Heatmap",
+     "Correlation matrix showing relationships between numerical features"),
+    ("target_distribution.png", "Target Distribution",
+     "Distribution of exam scores across the dataset"),
+    ("distribution_plots.png", "Feature Distributions",
+     "Distribution plots for all numerical features"),
+    ("boxplots.png", "Boxplots (Outlier Analysis)",
+     "Boxplots showing outliers in numerical features"),
+    ("scatterplots.png", "Scatterplots",
+     "Scatterplots of numerical features vs exam score"),
+    ("categorical_vs_target.png", "Categorical Features vs Target",
+     "Relationship between categorical features and exam scores"),
+    ("pairplot.png", "Pairplot",
+     "Pairwise relationships between key features"),
+    ("engineered_features.png", "Engineered Features",
+     "Analysis of the 12 engineered features"),
+]
+
+eval_plots = [
+    ("actual_vs_predicted.png", "Actual vs Predicted",
+     "Scatter plot comparing actual vs predicted exam scores"),
+    ("residuals.png", "Residuals Analysis",
+     "Residual plot, distribution, Q-Q plot, and order plot"),
+]
+
+tab1, tab2 = st.tabs(["🔍 Data Exploration", "📊 Model Evaluation"])
+
+with tab1:
+    if not plots_exist:
+        st.info(
+            "No plots found. Run `python src/train_pipeline.py` "
+            "to train the model and generate visualizations."
+        )
+    else:
+        for i in range(0, len(eda_plots), 2):
+            cols = st.columns(2)
+            for j, (filename, title, caption) in enumerate(eda_plots[i:i+2]):
+                filepath = os.path.join(plots_dir, filename)
+                if os.path.exists(filepath):
+                    with cols[j]:
+                        st.markdown(f"**{title}**")
+                        st.image(filepath, use_container_width=True)
+                        st.caption(caption)
+
+with tab2:
+    if not plots_exist:
+        st.info(
+            "No plots found. Run `python src/train_pipeline.py` "
+            "to train the model and generate visualizations."
+        )
+    else:
+        for i in range(0, len(eval_plots), 2):
+            cols = st.columns(2)
+            for j, (filename, title, caption) in enumerate(eval_plots[i:i+2]):
+                filepath = os.path.join(plots_dir, filename)
+                if os.path.exists(filepath):
+                    with cols[j]:
+                        st.markdown(f"**{title}**")
+                        st.image(filepath, use_container_width=True)
+                        st.caption(caption)
+
+    st.markdown("---")
+    st.markdown("##### 🔍 Feature Importance (Live)")
+
+    imp_df, title = load_feature_importance()
+    if imp_df is not None and not imp_df.empty:
+        import matplotlib.pyplot as plt
+
+        fig, ax = plt.subplots(figsize=(10, 6))
+        ax.barh(imp_df["Feature"], imp_df["Importance"], color="steelblue")
+        ax.set_xlabel("Importance")
+        ax.set_ylabel("Feature")
+        ax.set_title(title, fontweight="bold")
+        ax.grid(True, alpha=0.3, axis="x")
+        plt.tight_layout()
+        st.pyplot(fig)
+    else:
+        st.info("Feature importance visualization not available for this model.")
 
 # Footer
 st.markdown("---")
